@@ -56,7 +56,7 @@ def ask_model(client: genai.Client, scope: str, prompt: str) -> str:
             )
             return response.text or ""
         except errors.APIError as e:
-            if e.code == 429 and attempt < 3:  # rate limited: wait and retry
+            if e.code in (429, 500, 503) and attempt < 3:  # busy or rate limited: wait and retry
                 print("  (rate limit reached, waiting 60 seconds...)")
                 time.sleep(60)
                 continue
