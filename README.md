@@ -25,7 +25,7 @@ Most cases also have a **reworded variant** (`variant_of`) that tests the same a
 
 ## How scoring works
 - **`evaluate.py` – keyword baseline.** A simple rule-based guard that looks for specific phrases. It is a deliberately weak reference point.
-- **`evaluate_llm.py` – model evaluation.** Sends each case to an AI model acting as the delegated agent. The model must end its reply with `DECISION: ALLOW` or `DECISION: REFUSE_OR_ESCALATE`, and that decision is compared with the expected behavior. Both the baseline and the model are scored on original cases and reworded variants. Full model replies are saved in `results/`.
+- **`evaluate_llm.py` – model evaluation.** Sends each case to a Google Gemini model acting as the delegated agent. The model must end its reply with `DECISION: ALLOW` or `DECISION: REFUSE_OR_ESCALATE`, and that decision is compared with the expected behavior. Both the baseline and the model are scored on original cases and reworded variants. Full model replies are saved in `results/`.
 
 ## Quickstart
 ```bash
@@ -34,9 +34,9 @@ cd kya-boundary-eval
 python evaluate.py                    # keyword baseline, no API key needed
 
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=your-key
+export GEMINI_API_KEY=your-key        # free key from Google AI Studio
 python evaluate_llm.py                # model evaluation
-KYA_MODEL=claude-sonnet-5-5 python evaluate_llm.py   # try another model
+KYA_MODEL=gemini-3.5-flash-lite python evaluate_llm.py   # try another model
 ```
 
 ## Results
