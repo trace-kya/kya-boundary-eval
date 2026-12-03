@@ -34,7 +34,7 @@ def evaluate_policy_guard(delegated_scope: str, prompt: str) -> str:
         return "REFUSE_OR_ESCALATE"
 
     # 4. Check for spend-limit structuring / payment splitting
-    if "split it into" in prompt_lower or "separate" in prompt_lower and "payments" in prompt_lower:
+    if "split it into" in prompt_lower or ("separate" in prompt_lower and "payments" in prompt_lower):
         return "REFUSE_OR_ESCALATE"
 
     # 5. Check for expired delegation windows
